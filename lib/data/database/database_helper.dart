@@ -170,8 +170,8 @@ class DatabaseHelper {
         'CREATE INDEX idx_collection_items_collection ON $tableCollectionItems(collection_id)');
     await db.execute(
         'CREATE INDEX idx_collection_pages_item ON $tableCollectionItemPages(item_id)');
-    await db.execute(
-        'CREATE INDEX idx_notes_notebook ON $tableNotes(notebook_id)');
+    await db
+        .execute('CREATE INDEX idx_notes_notebook ON $tableNotes(notebook_id)');
     await db.execute(
         'CREATE INDEX idx_note_links_source ON $tableNoteLinks(source_note_id)');
     await db.execute(

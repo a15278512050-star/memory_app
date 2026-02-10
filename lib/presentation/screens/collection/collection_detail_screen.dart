@@ -218,7 +218,8 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen>
                     child: Image.asset(
                       _collection!.coverImagePath!,
                       fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => _buildHeaderPlaceholder(color),
+                      errorBuilder: (_, __, ___) =>
+                          _buildHeaderPlaceholder(color),
                     ),
                   )
                 : _buildHeaderPlaceholder(color),

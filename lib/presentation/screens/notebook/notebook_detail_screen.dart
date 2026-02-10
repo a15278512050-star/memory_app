@@ -160,7 +160,8 @@ class _NotebookDetailScreenState extends State<NotebookDetailScreen> {
             ),
           ),
           IconButton(
-            onPressed: () => context.push('/notebook/graph?notebookId=${widget.notebookId}'),
+            onPressed: () =>
+                context.push('/notebook/graph?notebookId=${widget.notebookId}'),
             icon: Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(

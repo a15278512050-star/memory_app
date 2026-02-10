@@ -35,13 +35,11 @@ class BookshelfView extends StatelessWidget {
         children: [
           // 书架标题
           _buildHeader(),
-          
+
           const SizedBox(height: 20),
-          
+
           // 笔记本网格
-          notebooks.isEmpty 
-              ? _buildEmptyState()
-              : _buildNotebookGrid(),
+          notebooks.isEmpty ? _buildEmptyState() : _buildNotebookGrid(),
         ],
       ),
     );
@@ -154,8 +152,9 @@ class BookshelfView extends StatelessWidget {
   }
 
   Widget _buildNotebookCard(BuildContext context, Notebook notebook) {
-    final hasCover = notebook.coverImagePath != null && notebook.coverImagePath!.isNotEmpty;
-    
+    final hasCover =
+        notebook.coverImagePath != null && notebook.coverImagePath!.isNotEmpty;
+
     return GestureDetector(
       onTap: () => onNotebookTap?.call(notebook),
       onLongPress: () => _showOptionsMenu(context, notebook),
@@ -183,9 +182,9 @@ class BookshelfView extends StatelessWidget {
               ),
             ),
           ),
-          
+
           const SizedBox(height: 10),
-          
+
           // 标题
           Text(
             notebook.title,
@@ -196,9 +195,9 @@ class BookshelfView extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
-          
+
           const SizedBox(height: 4),
-          
+
           // 副标题/笔记数
           Row(
             children: [
@@ -208,7 +207,8 @@ class BookshelfView extends StatelessWidget {
                   color: AppColors.textTertiary,
                 ),
               ),
-              if (notebook.description != null && notebook.description!.isNotEmpty) ...[
+              if (notebook.description != null &&
+                  notebook.description!.isNotEmpty) ...[
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -262,7 +262,7 @@ class BookshelfView extends StatelessWidget {
       AppColors.rosePink,
     ];
     final color = colors[notebook.colorIndex % colors.length];
-    
+
     return Container(
       width: double.infinity,
       height: double.infinity,

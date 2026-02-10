@@ -107,7 +107,8 @@ class _CollectionCardState extends State<CollectionCard>
                                 child: Image.asset(
                                   widget.collection.coverImagePath!,
                                   fit: BoxFit.cover,
-                                  errorBuilder: (_, __, ___) => _buildPlaceholder(color),
+                                  errorBuilder: (_, __, ___) =>
+                                      _buildPlaceholder(color),
                                 ),
                               )
                             : _buildPlaceholder(color),
@@ -315,7 +316,8 @@ class _AddCollectionCardState extends State<AddCollectionCard>
                           color: AppColors.glassWhite.withValues(alpha: 0.1),
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: AppColors.textTertiary.withValues(alpha: 0.3),
+                            color:
+                                AppColors.textTertiary.withValues(alpha: 0.3),
                             width: 2,
                           ),
                         ),

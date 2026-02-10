@@ -8,7 +8,8 @@ import 'package:memory_app/presentation/widgets/notebook/book_cover_picker.dart'
 /// 用于创建或编辑笔记本
 class NotebookEditDialog extends StatefulWidget {
   final Notebook? notebook;
-  final Function(String title, String? description, int colorIndex, String? coverImagePath)? onSave;
+  final Function(String title, String? description, int colorIndex,
+      String? coverImagePath)? onSave;
 
   const NotebookEditDialog({
     super.key,
@@ -29,7 +30,8 @@ class _NotebookEditDialogState extends State<NotebookEditDialog> {
   @override
   void initState() {
     super.initState();
-    _titleController = TextEditingController(text: widget.notebook?.title ?? '');
+    _titleController =
+        TextEditingController(text: widget.notebook?.title ?? '');
     _descriptionController = TextEditingController(
       text: widget.notebook?.description ?? '',
     );

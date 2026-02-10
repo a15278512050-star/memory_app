@@ -18,7 +18,7 @@ class MediaPickerWidget extends StatelessWidget {
     // Web平台使用文件选择器
     // 移动端使用image_picker
     // 这里简化处理，使用模拟数据
-    
+
     // 模拟选择媒体文件
     showDialog(
       context: context,
@@ -50,7 +50,8 @@ class MediaPickerWidget extends StatelessWidget {
             onPressed: () {
               // 模拟添加一个媒体文件
               final newPaths = List<String>.from(mediaPaths);
-              newPaths.add('mock_image_${DateTime.now().millisecondsSinceEpoch}.jpg');
+              newPaths.add(
+                  'mock_image_${DateTime.now().millisecondsSinceEpoch}.jpg');
               onMediaChanged(newPaths);
               Navigator.pop(context);
             },
@@ -96,7 +97,7 @@ class MediaPickerWidget extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 12),
-        
+
         // 媒体列表
         if (mediaPaths.isNotEmpty) ...[
           SizedBox(
@@ -111,7 +112,7 @@ class MediaPickerWidget extends StatelessWidget {
           ),
           const SizedBox(height: 12),
         ],
-        
+
         // 添加按钮
         GestureDetector(
           onTap: () => _pickMedia(context),
@@ -183,7 +184,7 @@ class MediaPickerWidget extends StatelessWidget {
               ),
             ),
           ),
-          
+
           // 视频标识
           if (isVideo)
             Positioned(
@@ -202,7 +203,7 @@ class MediaPickerWidget extends StatelessWidget {
                 ),
               ),
             ),
-          
+
           // 删除按钮
           Positioned(
             top: 4,

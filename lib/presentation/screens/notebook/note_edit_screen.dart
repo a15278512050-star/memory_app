@@ -104,7 +104,8 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
     }
 
     final now = DateTime.now();
-    final noteId = widget.noteId ?? DateTime.now().millisecondsSinceEpoch.toString();
+    final noteId =
+        widget.noteId ?? DateTime.now().millisecondsSinceEpoch.toString();
 
     // 提取标签
     final tags = _extractTags(_contentController.text);
@@ -457,7 +458,8 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
           height: 1.8,
         ),
         decoration: InputDecoration(
-          hintText: '开始写作...\n\n支持 Markdown 语法\n- 使用 [[笔记名称]] 创建双向链接\n- 使用 #标签名 添加标签',
+          hintText:
+              '开始写作...\n\n支持 Markdown 语法\n- 使用 [[笔记名称]] 创建双向链接\n- 使用 #标签名 添加标签',
           hintStyle: AppTextStyles.bodyLarge.copyWith(
             color: AppColors.textDisabled,
             height: 1.8,

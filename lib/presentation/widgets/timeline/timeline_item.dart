@@ -141,7 +141,8 @@ class _TimelineItemState extends State<TimelineItem>
                                     child: Container(
                                       padding: const EdgeInsets.all(4),
                                       decoration: BoxDecoration(
-                                        color: Colors.red.withValues(alpha: 0.2),
+                                        color:
+                                            Colors.red.withValues(alpha: 0.2),
                                         borderRadius: BorderRadius.circular(4),
                                       ),
                                       child: const Icon(

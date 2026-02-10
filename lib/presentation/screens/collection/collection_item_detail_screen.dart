@@ -690,14 +690,14 @@ class _CollectionItemDetailScreenState
 
       if (image != null) {
         String imagePath = image.path;
-        
+
         // Web平台：将图片转换为base64
         if (kIsWeb) {
           final bytes = await image.readAsBytes();
           final base64String = base64Encode(bytes);
           imagePath = 'data:image/jpeg;base64,$base64String';
         }
-        
+
         setState(() {
           _pages[_currentPageIndex] = _pages[_currentPageIndex].copyWith(
             imagePath: imagePath,
@@ -813,7 +813,8 @@ class _CollectionItemDetailScreenState
         );
       }
       // 网络图片或blob URL
-      else if (page.imagePath!.startsWith('http') || page.imagePath!.startsWith('blob:')) {
+      else if (page.imagePath!.startsWith('http') ||
+          page.imagePath!.startsWith('blob:')) {
         return Image.network(
           page.imagePath!,
           fit: BoxFit.contain,

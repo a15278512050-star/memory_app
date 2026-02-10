@@ -4,12 +4,12 @@ import 'package:memory_app/core/theme/app_colors.dart';
 /// 时间线节点颜色选项
 class TimelineNodeColors {
   static List<Color> get colors => [
-    AppColors.starryPurple,    // 0 - 星空紫
-    AppColors.deepOcean,       // 1 - 深海蓝
-    AppColors.amberWarmth,     // 2 - 琥珀橙
-    AppColors.neonTeal,        // 3 - 霓虹青
-    AppColors.rosePink,        // 4 - 玫瑰粉
-  ];
+        AppColors.starryPurple, // 0 - 星空紫
+        AppColors.deepOcean, // 1 - 深海蓝
+        AppColors.amberWarmth, // 2 - 琥珀橙
+        AppColors.neonTeal, // 3 - 霓虹青
+        AppColors.rosePink, // 4 - 玫瑰粉
+      ];
 
   static Color getColor(int index) {
     return colors[index % colors.length];

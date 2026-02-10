@@ -15,8 +15,7 @@ class MemoryDoor extends StatefulWidget {
   State<MemoryDoor> createState() => MemoryDoorState();
 }
 
-class MemoryDoorState extends State<MemoryDoor>
-    with TickerProviderStateMixin {
+class MemoryDoorState extends State<MemoryDoor> with TickerProviderStateMixin {
   // 动画控制器
   late AnimationController _appearController;
   late AnimationController _openController;
@@ -103,11 +102,11 @@ class MemoryDoorState extends State<MemoryDoor>
   /// 触发门出现动画
   void appear() {
     if (_hasAppeared || _isAppearing) return;
-    
+
     setState(() {
       _isAppearing = true;
     });
-    
+
     _appearController.forward().then((_) {
       setState(() {
         _isAppearing = false;
@@ -119,11 +118,11 @@ class MemoryDoorState extends State<MemoryDoor>
   /// 触发门打开动画
   void open() {
     if (!_hasAppeared || _isOpening || _openController.isCompleted) return;
-    
+
     setState(() {
       _isOpening = true;
     });
-    
+
     _openController.forward();
   }
 

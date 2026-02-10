@@ -54,14 +54,16 @@ class _MemoryDetailScreenState extends State<MemoryDetailScreen> {
         ),
         content: Text(
           '确定要删除这条回忆吗？此操作不可恢复。',
-          style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+          style:
+              AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
             child: Text(
               '取消',
-              style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+              style: AppTextStyles.bodyMedium
+                  .copyWith(color: AppColors.textSecondary),
             ),
           ),
           ElevatedButton(
@@ -92,7 +94,8 @@ class _MemoryDetailScreenState extends State<MemoryDetailScreen> {
         child: SafeArea(
           child: _isLoading
               ? const Center(
-                  child: CircularProgressIndicator(color: AppColors.starryPurple),
+                  child:
+                      CircularProgressIndicator(color: AppColors.starryPurple),
                 )
               : _memory == null
                   ? _buildNotFound()
@@ -120,7 +123,8 @@ class _MemoryDetailScreenState extends State<MemoryDetailScreen> {
           const SizedBox(height: 8),
           Text(
             'ID: ${widget.memoryId}',
-            style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+            style: AppTextStyles.bodyMedium
+                .copyWith(color: AppColors.textSecondary),
           ),
           const SizedBox(height: 24),
           ElevatedButton(
@@ -176,7 +180,8 @@ class _MemoryDetailScreenState extends State<MemoryDetailScreen> {
                 Row(
                   children: [
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
                         color: color.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(20),
@@ -220,7 +225,8 @@ class _MemoryDetailScreenState extends State<MemoryDetailScreen> {
                 const SizedBox(height: 16),
 
                 // 内容
-                if (_memory!.content != null && _memory!.content!.isNotEmpty) ...[
+                if (_memory!.content != null &&
+                    _memory!.content!.isNotEmpty) ...[
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
@@ -243,7 +249,8 @@ class _MemoryDetailScreenState extends State<MemoryDetailScreen> {
                 if (_memory!.imagePaths.isNotEmpty) ...[
                   Text(
                     '图片',
-                    style: AppTextStyles.headlineSmall.copyWith(color: Colors.white),
+                    style: AppTextStyles.headlineSmall
+                        .copyWith(color: Colors.white),
                   ),
                   const SizedBox(height: 12),
                   SizedBox(
@@ -269,7 +276,8 @@ class _MemoryDetailScreenState extends State<MemoryDetailScreen> {
                 if (_memory!.videoPath != null) ...[
                   Text(
                     '视频',
-                    style: AppTextStyles.headlineSmall.copyWith(color: Colors.white),
+                    style: AppTextStyles.headlineSmall
+                        .copyWith(color: Colors.white),
                   ),
                   const SizedBox(height: 12),
                   Container(
@@ -295,7 +303,8 @@ class _MemoryDetailScreenState extends State<MemoryDetailScreen> {
                     _memory!.message != null) ...[
                   Text(
                     '深入思考',
-                    style: AppTextStyles.headlineSmall.copyWith(color: Colors.white),
+                    style: AppTextStyles.headlineSmall
+                        .copyWith(color: Colors.white),
                   ),
                   const SizedBox(height: 16),
                   if (_memory!.feeling != null) ...[

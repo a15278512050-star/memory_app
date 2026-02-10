@@ -72,7 +72,10 @@ class _MemoryEditScreenState extends State<MemoryEditScreen> {
         _contentController.text = memory.content ?? '';
         _selectedDateTime = memory.memoryDate;
         _selectedColorIndex = memory.colorIndex;
-        _mediaPaths = [...memory.imagePaths, if (memory.videoPath != null) memory.videoPath!];
+        _mediaPaths = [
+          ...memory.imagePaths,
+          if (memory.videoPath != null) memory.videoPath!
+        ];
         _feelingController.text = memory.feeling ?? '';
         _harvestController.text = memory.gain ?? '';
         _messageController.text = memory.message ?? '';
@@ -103,10 +106,12 @@ class _MemoryEditScreenState extends State<MemoryEditScreen> {
       memoryDate: _selectedDateTime!,
       colorIndex: _selectedColorIndex,
       imagePaths: _mediaPaths.where((p) => !_isVideoPath(p)).toList(),
-      videoPath: _mediaPaths.firstWhere(
-        (p) => _isVideoPath(p),
-        orElse: () => '',
-      ).isNotEmpty
+      videoPath: _mediaPaths
+              .firstWhere(
+                (p) => _isVideoPath(p),
+                orElse: () => '',
+              )
+              .isNotEmpty
           ? _mediaPaths.firstWhere((p) => _isVideoPath(p))
           : null,
       feeling: _feelingController.text.trim(),

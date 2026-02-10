@@ -162,7 +162,7 @@ class MemoryRepository {
       final memories = await _getMemoriesFromPrefs();
       return memories.where((m) {
         return m.memoryDate.isAfter(startDate) &&
-               m.memoryDate.isBefore(endDate);
+            m.memoryDate.isBefore(endDate);
       }).toList();
     }
 
@@ -202,7 +202,7 @@ class MemoryRepository {
       final memories = await _getMemoriesFromPrefs();
       return memories.where((m) {
         return m.title.contains(keyword) ||
-               (m.content?.contains(keyword) ?? false);
+            (m.content?.contains(keyword) ?? false);
       }).toList();
     }
 

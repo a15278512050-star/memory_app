@@ -8,14 +8,15 @@ import 'package:memory_app/data/models/notebook_model.dart';
 /// 笔记本数据仓库
 class NotebookRepository {
   final DatabaseHelper _dbHelper = DatabaseHelper();
-  
+
   // SharedPreferences 键名
   static const String _notebooksKey = 'notebooks';
   static const String _notesKey = 'notes';
   static const String _linksKey = 'links';
 
   /// 获取 SharedPreferences 实例
-  Future<SharedPreferences> get _prefs async => await SharedPreferences.getInstance();
+  Future<SharedPreferences> get _prefs async =>
+      await SharedPreferences.getInstance();
 
   /// 获取所有笔记本
   Future<List<Notebook>> getAllNotebooks() async {
@@ -52,9 +53,8 @@ class NotebookRepository {
   /// 保存笔记本到 SharedPreferences
   Future<void> _saveNotebooksToPrefs(List<Notebook> notebooks) async {
     final prefs = await _prefs;
-    final notebooksJson = notebooks
-        .map((notebook) => jsonEncode(notebook.toJson()))
-        .toList();
+    final notebooksJson =
+        notebooks.map((notebook) => jsonEncode(notebook.toJson())).toList();
     await prefs.setStringList(_notebooksKey, notebooksJson);
   }
 
@@ -67,7 +67,7 @@ class NotebookRepository {
       if (notebooksJson == null || notebooksJson.isEmpty) {
         await _initWebData();
       }
-      
+
       final notebooks = await _getNotebooksFromPrefs();
       try {
         return notebooks.firstWhere((n) => n.id == id);
@@ -167,12 +167,11 @@ class NotebookRepository {
       if (notebooksJson == null || notebooksJson.isEmpty) {
         await _initWebData();
       }
-      
+
       final notes = await _getNotesFromPrefs();
-      return notes
-          .where((note) => note.notebookId == notebookId)
-          .toList()
-        ..sort((a, b) => (b.updatedAt ?? DateTime(0)).compareTo(a.updatedAt ?? DateTime(0)));
+      return notes.where((note) => note.notebookId == notebookId).toList()
+        ..sort((a, b) =>
+            (b.updatedAt ?? DateTime(0)).compareTo(a.updatedAt ?? DateTime(0)));
     }
 
     final db = await _dbHelper.database;
@@ -189,17 +188,13 @@ class NotebookRepository {
   Future<List<Note>> _getNotesFromPrefs() async {
     final prefs = await _prefs;
     final notesJson = prefs.getStringList(_notesKey) ?? [];
-    return notesJson
-        .map((json) => Note.fromJson(jsonDecode(json)))
-        .toList();
+    return notesJson.map((json) => Note.fromJson(jsonDecode(json))).toList();
   }
 
   /// 保存笔记到 SharedPreferences
   Future<void> _saveNotesToPrefs(List<Note> notes) async {
     final prefs = await _prefs;
-    final notesJson = notes
-        .map((note) => jsonEncode(note.toJson()))
-        .toList();
+    final notesJson = notes.map((note) => jsonEncode(note.toJson())).toList();
     await prefs.setStringList(_notesKey, notesJson);
   }
 
@@ -274,13 +269,13 @@ class NotebookRepository {
       final note = notes.firstWhere((n) => n.id == id);
       notes.removeWhere((n) => n.id == id);
       await _saveNotesToPrefs(notes);
-      
+
       // 删除相关链接
       final links = await _getLinksFromPrefs();
       links.removeWhere(
           (link) => link.sourceNoteId == id || link.targetNoteId == id);
       await _saveLinksToPrefs(links);
-      
+
       await _updateNotebookNoteCount(note.notebookId);
       return 1;
     }
@@ -305,7 +300,8 @@ class NotebookRepository {
   }
 
   /// 创建笔记链接
-  Future<String> createNoteLink(String sourceNoteId, String targetNoteId) async {
+  Future<String> createNoteLink(
+      String sourceNoteId, String targetNoteId) async {
     if (kIsWeb) {
       final link = NoteLink.create(
         sourceNoteId: sourceNoteId,
@@ -361,9 +357,7 @@ class NotebookRepository {
   /// 保存链接到 SharedPreferences
   Future<void> _saveLinksToPrefs(List<NoteLink> links) async {
     final prefs = await _prefs;
-    final linksJson = links
-        .map((link) => jsonEncode(link.toJson()))
-        .toList();
+    final linksJson = links.map((link) => jsonEncode(link.toJson())).toList();
     await prefs.setStringList(_linksKey, linksJson);
   }
 
@@ -451,7 +445,7 @@ class NotebookRepository {
   Future<void> _updateNotebookNoteCount(String notebookId) async {
     final notes = await _getNotesFromPrefs();
     final count = notes.where((note) => note.notebookId == notebookId).length;
-    
+
     final notebooks = await _getNotebooksFromPrefs();
     final index = notebooks.indexWhere((n) => n.id == notebookId);
     if (index >= 0) {
@@ -482,7 +476,7 @@ class NotebookRepository {
     ];
 
     await _saveNotebooksToPrefs(notebooks);
-    
+
     // 创建示例笔记
     final notes = [
       Note(
@@ -532,7 +526,7 @@ class NotebookRepository {
     ];
 
     await _saveNotesToPrefs(notes);
-    
+
     // 更新笔记本计数
     for (final notebook in notebooks) {
       await _updateNotebookNoteCount(notebook.id);
@@ -578,8 +572,7 @@ class NotebookRepository {
       title: map['title'] as String,
       content: map['content'] as String?,
       tags: (map['tags'] as String?)?.split(',') ?? [],
-      linkedNoteIds:
-          (map['linked_note_ids'] as String?)?.split(',') ?? [],
+      linkedNoteIds: (map['linked_note_ids'] as String?)?.split(',') ?? [],
       createdAt: DateTime.fromMillisecondsSinceEpoch(map['created_at'] as int),
       updatedAt: DateTime.fromMillisecondsSinceEpoch(map['updated_at'] as int),
     );
@@ -593,8 +586,10 @@ class NotebookRepository {
       'content': note.content,
       'tags': note.tags.join(','),
       'linked_note_ids': note.linkedNoteIds.join(','),
-      'created_at': note.createdAt?.millisecondsSinceEpoch ?? DateTime.now().millisecondsSinceEpoch,
-      'updated_at': note.updatedAt?.millisecondsSinceEpoch ?? DateTime.now().millisecondsSinceEpoch,
+      'created_at': note.createdAt?.millisecondsSinceEpoch ??
+          DateTime.now().millisecondsSinceEpoch,
+      'updated_at': note.updatedAt?.millisecondsSinceEpoch ??
+          DateTime.now().millisecondsSinceEpoch,
     };
   }
 
@@ -603,8 +598,7 @@ class NotebookRepository {
       id: map['id'] as String,
       sourceNoteId: map['source_note_id'] as String,
       targetNoteId: map['target_note_id'] as String,
-      createdAt:
-          DateTime.fromMillisecondsSinceEpoch(map['created_at'] as int),
+      createdAt: DateTime.fromMillisecondsSinceEpoch(map['created_at'] as int),
     );
   }
 
@@ -613,7 +607,8 @@ class NotebookRepository {
       'id': link.id,
       'source_note_id': link.sourceNoteId,
       'target_note_id': link.targetNoteId,
-      'created_at': link.createdAt?.millisecondsSinceEpoch ?? DateTime.now().millisecondsSinceEpoch,
+      'created_at': link.createdAt?.millisecondsSinceEpoch ??
+          DateTime.now().millisecondsSinceEpoch,
     };
   }
 

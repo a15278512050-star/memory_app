@@ -23,8 +23,7 @@ class Memory with _$Memory {
     @Default(false) bool isFavorite,
   }) = _Memory;
 
-  factory Memory.fromJson(Map<String, dynamic> json) =>
-      _$MemoryFromJson(json);
+  factory Memory.fromJson(Map<String, dynamic> json) => _$MemoryFromJson(json);
 
   /// 创建新的回忆
   factory Memory.create({

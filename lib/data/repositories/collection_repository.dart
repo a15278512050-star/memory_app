@@ -24,7 +24,8 @@ class CollectionRepository {
       final prefs = await _prefs;
       final collectionsJson = prefs.getStringList(_collectionsKey);
       final isInitialized = prefs.getBool('collections_initialized') ?? false;
-      if (!isInitialized && (collectionsJson == null || collectionsJson.isEmpty)) {
+      if (!isInitialized &&
+          (collectionsJson == null || collectionsJson.isEmpty)) {
         await _initWebData();
         await prefs.setBool('collections_initialized', true);
         return _getCollectionsFromPrefs();
@@ -123,15 +124,19 @@ class CollectionRepository {
     if (kIsWeb) {
       // 获取相关项目和页面
       final items = await _getItemsFromPrefs();
-      final itemsToDelete = items.where((item) => item.collectionId == id).toList();
+      final itemsToDelete =
+          items.where((item) => item.collectionId == id).toList();
 
       // 删除相关页面
       final pages = await _getPagesFromPrefs();
-      final updatedPages = pages.where((p) => !itemsToDelete.any((item) => item.id == p.itemId)).toList();
+      final updatedPages = pages
+          .where((p) => !itemsToDelete.any((item) => item.id == p.itemId))
+          .toList();
       await _savePagesToPrefs(updatedPages);
 
       // 删除相关项目
-      final updatedItems = items.where((item) => item.collectionId != id).toList();
+      final updatedItems =
+          items.where((item) => item.collectionId != id).toList();
       await _saveItemsToPrefs(updatedItems);
 
       // 删除分类
@@ -432,7 +437,8 @@ class CollectionRepository {
 
   Future<void> _updateCollectionItemCount(String collectionId) async {
     final items = await _getItemsFromPrefs();
-    final count = items.where((item) => item.collectionId == collectionId).length;
+    final count =
+        items.where((item) => item.collectionId == collectionId).length;
 
     final collections = await _getCollectionsFromPrefs();
     final index = collections.indexWhere((c) => c.id == collectionId);

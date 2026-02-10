@@ -40,7 +40,8 @@ class GlassContainer extends StatelessWidget {
     Widget content = ClipRRect(
       borderRadius: borderRadius ?? BorderRadius.circular(16),
       child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: effectiveBlurSigma, sigmaY: effectiveBlurSigma),
+        filter: ImageFilter.blur(
+            sigmaX: effectiveBlurSigma, sigmaY: effectiveBlurSigma),
         child: Container(
           width: width,
           height: height,
@@ -111,7 +112,8 @@ class GradientGlassCard extends StatelessWidget {
     Widget content = ClipRRect(
       borderRadius: borderRadius ?? BorderRadius.circular(20),
       child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: effectiveBlurSigma, sigmaY: effectiveBlurSigma),
+        filter: ImageFilter.blur(
+            sigmaX: effectiveBlurSigma, sigmaY: effectiveBlurSigma),
         child: Container(
           width: width,
           height: height,

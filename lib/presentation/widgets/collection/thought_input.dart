@@ -79,15 +79,15 @@ class _ThoughtInputState extends State<ThoughtInput> {
   Widget build(BuildContext context) {
     return Container(
       decoration: const BoxDecoration(
-          // ignore: deprecated_member_use
-          color: AppColors.darkSurface,
-          border: Border(
-            top: BorderSide(
-              color: AppColors.glassBorder,
-              width: 1,
-            ),
+        // ignore: deprecated_member_use
+        color: AppColors.darkSurface,
+        border: Border(
+          top: BorderSide(
+            color: AppColors.glassBorder,
+            width: 1,
           ),
         ),
+      ),
       child: SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -96,7 +96,8 @@ class _ThoughtInputState extends State<ThoughtInput> {
             GestureDetector(
               onTap: _toggleExpand,
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 child: Row(
                   children: [
                     // 拖动指示器

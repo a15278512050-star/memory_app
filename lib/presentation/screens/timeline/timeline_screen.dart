@@ -29,7 +29,8 @@ class _TimelineScreenState extends State<TimelineScreen>
   late List<Animation<double>> _itemAnimations;
 
   // 门动画遮罩层Key
-  final GlobalKey<MemoryDoorOverlayState> _doorOverlayKey = GlobalKey<MemoryDoorOverlayState>();
+  final GlobalKey<MemoryDoorOverlayState> _doorOverlayKey =
+      GlobalKey<MemoryDoorOverlayState>();
 
   @override
   void initState() {
@@ -398,14 +399,16 @@ class _TimelineScreenState extends State<TimelineScreen>
         ),
         content: Text(
           '确定要删除回忆"${memory.title}"吗？\n此操作不可恢复。',
-          style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+          style:
+              AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
             child: Text(
               '取消',
-              style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+              style: AppTextStyles.bodyMedium
+                  .copyWith(color: AppColors.textSecondary),
             ),
           ),
           ElevatedButton(

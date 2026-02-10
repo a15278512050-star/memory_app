@@ -80,14 +80,16 @@ class _NotebookScreenState extends State<NotebookScreen> {
         ),
         content: Text(
           '确定要删除笔记本"${notebook.title}"吗？\n此操作不可恢复。',
-          style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+          style:
+              AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
             child: Text(
               '取消',
-              style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+              style: AppTextStyles.bodyMedium
+                  .copyWith(color: AppColors.textSecondary),
             ),
           ),
           ElevatedButton(
@@ -135,8 +137,10 @@ class _NotebookScreenState extends State<NotebookScreen> {
                       notebooks: _notebooks,
                       onAddNotebook: () => _showEditDialog(),
                       onNotebookTap: _openNotebook,
-                      onNotebookEdit: (notebook) => _showEditDialog(notebook: notebook),
-                      onNotebookDelete: (notebook) => _showDeleteConfirmDialog(notebook),
+                      onNotebookEdit: (notebook) =>
+                          _showEditDialog(notebook: notebook),
+                      onNotebookDelete: (notebook) =>
+                          _showDeleteConfirmDialog(notebook),
                     ),
         ),
       ),

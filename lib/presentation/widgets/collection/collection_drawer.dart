@@ -182,13 +182,9 @@ class CollectionDrawer extends StatelessWidget {
         width: 40,
         height: 40,
         decoration: BoxDecoration(
-          color: isSelected
-              ? color
-              : color.withValues(alpha: 0.3),
+          color: isSelected ? color : color.withValues(alpha: 0.3),
           borderRadius: BorderRadius.circular(8),
-          border: isSelected
-              ? Border.all(color: Colors.white, width: 2)
-              : null,
+          border: isSelected ? Border.all(color: Colors.white, width: 2) : null,
         ),
         child: Icon(
           Icons.folder,
@@ -221,7 +217,8 @@ class CollectionDrawer extends StatelessWidget {
     );
   }
 
-  void _showDeleteCollectionDialog(BuildContext context, Collection collection) {
+  void _showDeleteCollectionDialog(
+      BuildContext context, Collection collection) {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -232,14 +229,16 @@ class CollectionDrawer extends StatelessWidget {
         ),
         content: Text(
           '确定要删除分类"${collection.name}"吗？\n该分类下的所有收藏项目也将被删除。\n此操作不可恢复。',
-          style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+          style:
+              AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: Text(
               '取消',
-              style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+              style: AppTextStyles.bodyMedium
+                  .copyWith(color: AppColors.textSecondary),
             ),
           ),
           ElevatedButton(

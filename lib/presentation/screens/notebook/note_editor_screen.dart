@@ -27,7 +27,7 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
   final TextEditingController _titleController = TextEditingController();
   final TextEditingController _contentController = TextEditingController();
   final TextEditingController _tagController = TextEditingController();
-  
+
   Notebook? _notebook;
   Note? _note;
   List<String> _tags = [];
@@ -52,7 +52,7 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
     setState(() => _isLoading = true);
 
     _notebook = await _repository.getNotebookById(widget.notebookId);
-    
+
     if (widget.noteId != null && widget.noteId != 'new') {
       _note = await _repository.getNoteById(widget.noteId!);
       if (_note != null) {
@@ -351,7 +351,8 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
           hintStyle: AppTextStyles.bodySmall.copyWith(
             color: AppColors.textTertiary,
           ),
-          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           border: const OutlineInputBorder(
             borderRadius: BorderRadius.all(Radius.circular(20)),
             borderSide: BorderSide(

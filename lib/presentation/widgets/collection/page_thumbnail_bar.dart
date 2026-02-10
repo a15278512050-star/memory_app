@@ -77,9 +77,7 @@ class PageThumbnailBar extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
-            color: isSelected
-                ? AppColors.deepOcean
-                : AppColors.glassBorder,
+            color: isSelected ? AppColors.deepOcean : AppColors.glassBorder,
             width: isSelected ? 3 : 1,
           ),
           gradient: BackgroundColorPicker.getBackgroundGradient(
@@ -233,5 +231,3 @@ class PageThumbnailBar extends StatelessWidget {
     );
   }
 }
-
-

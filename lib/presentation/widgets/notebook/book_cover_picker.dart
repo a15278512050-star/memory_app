@@ -82,26 +82,24 @@ class _BookCoverPickerState extends State<BookCoverPicker> {
           ),
         ),
         const SizedBox(height: 12),
-        
+
         // 颜色选项
         Row(
           children: List.generate(_colors.length, (index) {
             return _buildColorOption(index);
           }),
         ),
-        
+
         const SizedBox(height: 16),
-        
+
         // 自定义封面选项
         _buildCustomCoverOption(),
-        
+
         const SizedBox(height: 8),
-        
+
         // 当前选择提示
         Text(
-          _hasCustomCover
-              ? '自定义封面'
-              : _colorNames[widget.selectedIndex],
+          _hasCustomCover ? '自定义封面' : _colorNames[widget.selectedIndex],
           style: AppTextStyles.bodySmall.copyWith(
             color: _hasCustomCover
                 ? AppColors.deepOcean

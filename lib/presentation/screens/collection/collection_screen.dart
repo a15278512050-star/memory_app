@@ -185,12 +185,13 @@ class _CollectionScreenState extends State<CollectionScreen>
   }
 
   Widget _buildHeader() {
-    final selectedCollection = _selectedCollectionId != null && _collections.isNotEmpty
-        ? _collections.firstWhere(
-            (c) => c.id == _selectedCollectionId,
-            orElse: () => _collections.first,
-          )
-        : null;
+    final selectedCollection =
+        _selectedCollectionId != null && _collections.isNotEmpty
+            ? _collections.firstWhere(
+                (c) => c.id == _selectedCollectionId,
+                orElse: () => _collections.first,
+              )
+            : null;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -272,7 +273,8 @@ class _CollectionScreenState extends State<CollectionScreen>
                     child: CollectionItemCard(
                       item: _filteredItems[index],
                       onTap: () => _navigateToDetail(_filteredItems[index].id),
-                      onDelete: () => _showDeleteConfirmDialog(_filteredItems[index]),
+                      onDelete: () =>
+                          _showDeleteConfirmDialog(_filteredItems[index]),
                     ),
                   ),
                 );
@@ -303,9 +305,7 @@ class _CollectionScreenState extends State<CollectionScreen>
           ),
           const SizedBox(height: 8),
           Text(
-            _searchQuery.isNotEmpty
-                ? '尝试其他搜索词'
-                : '点击右上角按钮添加收藏',
+            _searchQuery.isNotEmpty ? '尝试其他搜索词' : '点击右上角按钮添加收藏',
             style: AppTextStyles.bodySmall.copyWith(
               color: AppColors.textTertiary,
             ),
@@ -357,14 +357,16 @@ class _CollectionScreenState extends State<CollectionScreen>
         ),
         content: Text(
           '确定要删除收藏项目"${item.title}"吗？\n此操作不可恢复。',
-          style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+          style:
+              AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
             child: Text(
               '取消',
-              style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+              style: AppTextStyles.bodyMedium
+                  .copyWith(color: AppColors.textSecondary),
             ),
           ),
           ElevatedButton(
@@ -415,7 +417,8 @@ class _CollectionEditDialogState extends State<_CollectionEditDialog> {
   @override
   void initState() {
     super.initState();
-    _nameController = TextEditingController(text: widget.collection?.name ?? '');
+    _nameController =
+        TextEditingController(text: widget.collection?.name ?? '');
     _descriptionController = TextEditingController(
       text: widget.collection?.description ?? '',
     );

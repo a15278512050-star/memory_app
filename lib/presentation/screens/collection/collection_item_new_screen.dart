@@ -52,12 +52,12 @@ class _CollectionItemNewScreenState extends State<CollectionItemNewScreen> {
   Future<void> _loadCollections() async {
     setState(() => _isLoading = true);
     _collections = await _repository.getAllCollections();
-    
+
     // 如果没有选择分类，默认选择第一个
     if (_selectedCollectionId == null && _collections.isNotEmpty) {
       _selectedCollectionId = _collections.first.id;
     }
-    
+
     setState(() => _isLoading = false);
   }
 
@@ -176,15 +176,18 @@ class _CollectionItemNewScreenState extends State<CollectionItemNewScreen> {
                       ),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(color: AppColors.glassBorder),
+                        borderSide:
+                            const BorderSide(color: AppColors.glassBorder),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(color: AppColors.glassBorder),
+                        borderSide:
+                            const BorderSide(color: AppColors.glassBorder),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(color: AppColors.deepOcean),
+                        borderSide:
+                            const BorderSide(color: AppColors.deepOcean),
                       ),
                     ),
                   ),
@@ -208,15 +211,18 @@ class _CollectionItemNewScreenState extends State<CollectionItemNewScreen> {
                       ),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(color: AppColors.glassBorder),
+                        borderSide:
+                            const BorderSide(color: AppColors.glassBorder),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(color: AppColors.glassBorder),
+                        borderSide:
+                            const BorderSide(color: AppColors.glassBorder),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(color: AppColors.deepOcean),
+                        borderSide:
+                            const BorderSide(color: AppColors.deepOcean),
                       ),
                     ),
                   ),
@@ -274,7 +280,7 @@ class _CollectionItemNewScreenState extends State<CollectionItemNewScreen> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  
+
                   if (_collections.isEmpty)
                     Container(
                       padding: const EdgeInsets.all(16),
@@ -306,7 +312,8 @@ class _CollectionItemNewScreenState extends State<CollectionItemNewScreen> {
                       spacing: 12,
                       runSpacing: 12,
                       children: _collections.map((collection) {
-                        final isSelected = collection.id == _selectedCollectionId;
+                        final isSelected =
+                            collection.id == _selectedCollectionId;
                         return GestureDetector(
                           onTap: () {
                             setState(() {

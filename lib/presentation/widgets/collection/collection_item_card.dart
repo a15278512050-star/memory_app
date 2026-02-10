@@ -167,9 +167,12 @@ class _CollectionItemCardState extends State<CollectionItemCard>
                                   ),
                                   const SizedBox(width: 2),
                                   Text(
-                                    _formatDate(widget.item.addedAt ?? widget.item.createdAt ?? DateTime.now()),
+                                    _formatDate(widget.item.addedAt ??
+                                        widget.item.createdAt ??
+                                        DateTime.now()),
                                     style: AppTextStyles.bodySmall.copyWith(
-                                      color: Colors.white.withValues(alpha: 0.6),
+                                      color:
+                                          Colors.white.withValues(alpha: 0.6),
                                       fontSize: 8,
                                     ),
                                   ),
@@ -181,8 +184,10 @@ class _CollectionItemCardState extends State<CollectionItemCard>
                                       child: Container(
                                         padding: const EdgeInsets.all(2),
                                         decoration: BoxDecoration(
-                                          color: Colors.red.withValues(alpha: 0.3),
-                                          borderRadius: BorderRadius.circular(3),
+                                          color:
+                                              Colors.red.withValues(alpha: 0.3),
+                                          borderRadius:
+                                              BorderRadius.circular(3),
                                         ),
                                         child: const Icon(
                                           Icons.delete_outline,

@@ -330,7 +330,8 @@ class _AddNotebookCardState extends State<AddNotebookCard>
                           color: AppColors.glassWhite.withValues(alpha: 0.1),
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: AppColors.textTertiary.withValues(alpha: 0.3),
+                            color:
+                                AppColors.textTertiary.withValues(alpha: 0.3),
                             width: 2,
                           ),
                         ),
